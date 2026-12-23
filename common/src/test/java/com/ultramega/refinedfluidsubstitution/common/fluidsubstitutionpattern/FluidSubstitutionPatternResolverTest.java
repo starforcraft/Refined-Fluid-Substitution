@@ -294,10 +294,7 @@ class FluidSubstitutionPatternResolverTest {
         );
         assertThat(resolved.pattern().layout().byproducts()).isEmpty();
         assertThat(resolved.helperPatterns()).extracting(helper -> helper.layout().outputs().getFirst())
-            .containsExactly(
-                new ResourceAmount(water, BUCKET_AMOUNT),
-                new ResourceAmount(lava, BUCKET_AMOUNT)
-            );
+            .containsExactly(new ResourceAmount(water, BUCKET_AMOUNT), new ResourceAmount(lava, BUCKET_AMOUNT));
     }
 
     @Test

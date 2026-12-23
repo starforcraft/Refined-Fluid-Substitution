@@ -6,7 +6,8 @@ modId = "refinedfluidsubstitution"
 version = "${version}"
 displayName = "Refined Fluid Substitution"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/refined-fluid-substitution"
-logoFile="logo.png"
+bannerFile="logo.png"
+iconFile="logo.png"
 authors = "Ultramega"
 description = "Adds a fluid substitution pattern, allowing fluids to be used directly instead of buckets to Refined Storage."
 
@@ -16,7 +17,7 @@ config = "refinedfluidsubstitution.mixins.json"
 [[dependencies.refinedfluidsubstitution]]
 modId = "refinedstorage"
 type = "required"
-versionRange = "3.2.0"
+versionRange = "[3.2.0.0,4)"
 side = "BOTH"
 
 [[dependencies.refinedfluidsubstitution]]
