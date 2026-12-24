@@ -27,15 +27,12 @@ public abstract class StepCrafterBlockEntityMixin {
     @Unique
     private boolean rfs$resolvingFluidSubstitution;
 
-    @Shadow
-    public abstract void patternChanged(int slot);
-
-    @Redirect(method = "patternChanged",
+    @Redirect(method = "onPatternChanged(I)V",
         at = @At(value = "INVOKE", desc = @Desc(owner = RefinedStorageApi.class, value = "getPattern", args = {ItemStack.class, Level.class}, ret = Optional.class)))
     private Optional<Pattern> rfs$resolveFluidSubstitution(final RefinedStorageApi api,
                                                            final ItemStack stack,
                                                            final Level level,
-                                                           final int slot) {
+                                                           final int index) {
         if (!(stack.getItem() instanceof FluidSubstitutionPatternItem) || !(level instanceof ServerLevel serverLevel)) {
             return api.getPattern(stack, level);
         }
@@ -52,11 +49,14 @@ public abstract class StepCrafterBlockEntityMixin {
             }
             this.rfs$resolvingFluidSubstitution = true;
             try {
-                this.patternChanged(slot);
+                this.onPatternChanged(index);
             } finally {
                 this.rfs$resolvingFluidSubstitution = false;
             }
         }));
         return Optional.empty();
     }
+
+    @Shadow
+    protected abstract void onPatternChanged(int index);
 }

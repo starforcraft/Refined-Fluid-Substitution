@@ -3,7 +3,7 @@ import me.modmuss50.mpp.PublishModTask
 plugins {
     id("com.refinedmods.refinedarchitect.root")
     id("com.refinedmods.refinedarchitect.base")
-    id("me.modmuss50.mod-publish-plugin") version "2.1.1"
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
 val modVersion: String by project
@@ -28,6 +28,7 @@ tasks.named("build") {
 }
 
 publishMods {
+    version = modVersion
     changelog = currentChangelog
     type = STABLE
 
@@ -42,6 +43,7 @@ publishMods {
     val mrOptions = modrinthOptions {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = "d0GLcSU4"
+        displayName = "Refined Fluid Substitution $modVersion"
         minecraftVersions.add(minecraftVersion)
     }
 
