@@ -28,6 +28,7 @@ tasks.named("build") {
 }
 
 publishMods {
+    version = modVersion
     changelog = currentChangelog
     type = STABLE
 
@@ -42,6 +43,7 @@ publishMods {
     val mrOptions = modrinthOptions {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = "d0GLcSU4"
+        displayName = "Refined Fluid Substitution $modVersion"
         minecraftVersions.add(minecraftVersion)
     }
 
